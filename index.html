@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f1f38"><meta name="robots" content="noindex,nofollow">
+  <title>Bàn Báo cáo viên · Module 2 (Mục 5, 6, 7) · THPT Hà Nội</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./course.js"></script>
+  <script defer src="./lessons.js"></script>
+  <script defer src="./agendas.js"></script>
+  <script defer src="./tools.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến hoạt động trên lớp</a>
+  <div class="layout">
+    <aside class="rail">
+      <header class="brand">
+        <span class="badge" aria-hidden="true">GV</span>
+        <div>
+          <strong>Sổ đứng lớp</strong>
+          <small>BÁO CÁO VIÊN · MODULE 2 (4 BUỔI)</small>
+        </div>
+      </header>
+      <div class="rail-caption">Lịch 02 ngày · 04 buổi (Mục 5–7)</div>
+      <nav id="nav" aria-label="Chọn buổi học"></nav>
+    </aside>
+    <main id="main" tabindex="-1">
+      <header class="toolbar">
+        <span>Bàn Báo cáo viên <i>/</i> <b>Module 2 (Mục 5, 6, 7) · THPT Hà Nội</b></span>
+        <div class="toolbar-actions">
+          <a class="btn-link" href="./validation-danh-gia.html" target="_blank" rel="noopener">Validation &amp; Đánh giá (Ngày 2) ↗</a><a class="btn-link" href="./agent-lab-guide.html" target="_blank" rel="noopener">Instructor Guide · AI Agent Lab ↗</a><a class="btn-link" download href="./slide-thpt-hanoi/Slide_Tong_Hop_Module2_THPT_HaNoi_4Buoi.pptx">Tải Slide tổng hợp M2 (.pptx)</a><a class="btn-link" href="./resources/index.html" target="_blank" rel="noopener">Kho biểu mẫu ↗</a>
+          <button id="project" type="button" class="primary">Mở màn hình trình chiếu</button>
+        </div>
+      </header>
+
+      <section class="mast">
+        <p class="kicker" id="sessionLabel">Buổi học</p>
+        <h1 id="title">Sổ đứng lớp</h1>
+        <div id="meta" class="muted"></div>
+      </section>
+
+      <div id="notice" role="status"></div>
+
+      <div class="stage">
+        <section class="panel activity">
+          <p class="kicker" id="activityLabel">Hoạt động hiện tại</p>
+          <h2 id="activityTitle">Hoạt động trên lớp</h2>
+          <p id="prompt" class="public-prompt"></p>
+          <aside class="cue">
+            <strong>Gợi ý điều phối (Riêng tư — KHÔNG hiện trên màn chiếu)</strong>
+            <p id="privateNote"></p>
+          </aside>
+          <div class="actions">
+            <button id="previous" type="button">← Trước</button>
+            <button id="next" type="button">Tiếp →</button>
+            <button id="done" type="button">Đánh dấu hoàn thành</button>
+          </div>
+        </section>
+
+        <section class="panel timer">
+          <h2 class="kicker">Đồng hồ hoạt động</h2>
+          <div id="clock" role="timer">00:00</div>
+          <div class="actions">
+            <button id="play" type="button" class="primary">Bắt đầu</button>
+            <button id="reset" type="button">Đặt lại</button>
+          </div>
+          <div class="pace">
+            <label for="mode">Điều chỉnh nhịp lớp</label>
+            <select id="mode" aria-describedby="modeHint">
+              <option value="standard">Tiêu chuẩn (lịch gốc)</option>
+              <option value="support">Hỗ trợ (lớp không chuyên CNTT)</option>
+              <option value="advanced">Nâng cao (nhóm nòng cốt)</option>
+            </select>
+            <small id="modeHint"></small>
+          </div>
+        </section>
+      </div>
+
+      <div class="spread">
+        <section class="panel">
+          <h2>Tiến trình buổi học (210 phút)</h2>
+          <div id="agenda"></div>
+        </section>
+        <section class="panel">
+          <h2>Sổ tay giảng viên &amp; đối chiếu nguồn</h2>
+          <div id="notebook"></div>
+          <p style="margin-top:.9rem"><a id="demoLink" class="btn-link" href="./demo.html" target="_blank" rel="noopener">Mở phòng thực hành trình diễn ↗</a></p>
+        </section>
+      </div>
+
+      <div class="spread">
+        <section class="panel">
+          <h2>Kiểm tra đạt mục tiêu buổi học</h2>
+          <div id="checks"></div>
+        </section>
+        <section class="panel">
+          <h2><label for="notes">Ghi chép riêng của giảng viên</label></h2>
+          <textarea id="notes" maxlength="12000" rows="5" placeholder="Ghi lại tình huống lớp, câu hỏi khó hoặc điểm cần điều chỉnh cho lớp sau..."></textarea>
+          <small id="saveStatus" role="status"></small>
+        </section>
+      </div>
+
+      <footer class="actions">
+        <button id="print" type="button">In phiếu đứng lớp</button>
+        <button id="export" type="button">Xuất bản sao JSON</button>
+        <label class="file">Nhập bản sao JSON<input id="import" type="file" accept="application/json,.json"></label>
+      </footer>
+      <noscript>Vui lòng bật JavaScript để sử dụng bàn giảng viên.</noscript>
+    </main>
+  </div>
+  <div id="printSheet"></div>
+</body>
+</html>

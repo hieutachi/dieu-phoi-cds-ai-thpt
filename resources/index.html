@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kho biểu mẫu &amp; Dữ liệu thực hành · Quản trị trường học số</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f4f7f9;color:#0f172a;font:15.5px/1.62 "Segoe UI Variable","Segoe UI",-apple-system,sans-serif}
+    .wrap{max-width:68rem;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+    header{background:linear-gradient(135deg,#0f1f38,#1b365d 60%,#234982);color:#fff;padding:2.4rem 0 2.2rem;border-top:3px solid #c59b27}
+    h1{font-size:clamp(1.85rem,4vw,2.75rem);margin:.35rem 0 .5rem;letter-spacing:-.025em;font-weight:800}
+    h2{font-size:1.3rem;margin:.2rem 0 .45rem;color:#0f1f38;font-weight:800}
+    .tag{color:#fde68a;font-size:.76rem;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+    .btn{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(135deg,#e3be53,#c59b27);color:#0f1f38;padding:.65rem 1.2rem;border-radius:9px;text-decoration:none;font-weight:750;margin-right:.75rem}
+    .back{color:#fff;text-decoration:none;font-weight:650;opacity:.92}
+    .back:hover{text-decoration:underline}
+    main{padding:2rem 0 3rem}
+    .note{border:1px solid #f3dfa2;border-left:4px solid #c59b27;padding:.85rem 1.1rem;background:#fef9eb;color:#854d0e;margin-bottom:1.5rem;border-radius:10px;font-size:.94rem}
+    .shelf{display:grid;grid-template-columns:minmax(14rem,1fr) minmax(0,1.7fr);gap:1.5rem;padding:1.5rem;background:#fff;border:1px solid #e2e8f0;border-top:3px solid #1b365d;border-radius:14px;margin-bottom:1.15rem;box-shadow:0 2px 10px rgba(15,31,56,.06)}
+    .shelf .tag{color:#2563eb}
+    .shelf p{color:#64748b;font-size:.93rem;margin:0}
+    ul{list-style:none;padding:0;margin:0}
+    li{border-bottom:1px solid #f1f5f9}
+    li:last-child{border-bottom:0}
+    li a{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem .65rem;color:#1e293b;text-decoration:none;font-weight:600;border-radius:8px;transition:background .14s ease}
+    li a:hover{background:#eff6ff;color:#1b365d}
+    .fmt{font:700 .74rem Consolas,monospace;color:#1b365d;background:#eff6ff;border:1px solid #bfdbfe;padding:.18rem .55rem;border-radius:999px;flex:0 0 auto}
+    a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+    footer{font-size:.88rem;color:#475569;padding:1.5rem 0 2.5rem;border-top:1px solid #e2e8f0;background:#fff}
+    @media (max-width:46rem){.shelf{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="tag">Tài liệu tham khảo &amp; thực hành (không phải ấn phẩm do Học viện ban hành) · Dữ liệu giả lập</div>
+      <h1>Kho biểu mẫu &amp; Dữ liệu thực hành</h1>
+      <p style="max-width:60ch;opacity:.92">Tải từng biểu mẫu CSV/Markdown để thực hành trên Excel, Google Sheets, Gemini Notebook / NotebookLM hoặc dùng hoàn toàn ngoại tuyến.</p>
+      <p style="margin-top:1.1rem">
+        <a class="btn" download href="./so-thuc-hanh.zip">Tải trọn bộ ngoại tuyến (.zip)</a>
+        <a class="back" href="../index.html">← Quay lại trang chính</a>
+      </p>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside class="note">
+      <strong>Nguyên tắc an toàn dữ liệu:</strong> Chỉ dùng số liệu giả lập. Không nhập họ tên, SĐT, CCCD học sinh hoặc thông tin nội bộ mật. Không dán giá trị bắt đầu bằng dấu <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code> vào ô văn bản CSV.
+    </aside>
+
+    <section class="shelf">
+      <div>
+        <div class="tag">Ngăn 01 · Buổi 1–4</div>
+        <h2>Bảng dữ liệu &amp; Quy trình</h2>
+        <p>Mở bằng Excel hoặc LibreOffice (bảng mã UTF-8, dấu phân cách là dấu phẩy).</p>
+      </div>
+      <ul>
+        <li><a download href="./mau-du-lieu-4-cap.csv"><span>Dữ liệu giả lập 4 cấp học (có lỗi mẫu để thực hành làm sạch)</span><span class="fmt">CSV</span></a></li>
+        <li><a download href="./phieu-b03-kanban.csv"><span>Mẫu bảng Kanban điều phối công việc 4 cột (Buổi 3)</span><span class="fmt">CSV</span></a></li>
+        <li><a download href="./phieu-b04-phan-quyen.csv"><span>Ma trận phân quyền Xem / Sửa / Duyệt theo vai trò (Buổi 4)</span><span class="fmt">CSV</span></a></li>
+      </ul>
+    </section>
+
+    <section class="shelf">
+      <div>
+        <div class="tag">Ngăn 02 · Buổi 5–6</div>
+        <h2>Phòng đọc AI &amp; AI Skill</h2>
+        <p>Hồ sơ chính sách giả lập để tập kiểm chứng trích dẫn (Gemini Notebook / NotebookLM) và mẫu đặc tả AI Skill.</p>
+      </div>
+      <ul>
+        <li><a download href="./so-tay-ai/01-ho-so-mau.md"><span>Bộ trích đoạn quy chế giả lập dùng làm nguồn tra cứu (Buổi 5)</span><span class="fmt">MD</span></a></li>
+        <li><a download href="./so-tay-ai/02-kiem-chung-trich-dan.md"><span>Phiếu thực hành kiểm chứng trích dẫn &amp; phát hiện ảo giác (Buổi 5)</span><span class="fmt">MD</span></a></li>
+        <li><a download href="./phieu-b06-ai-skill.md"><span>Mẫu đặc tả AI Skill &amp; 3 kịch bản kiểm thử an toàn (Buổi 6)</span><span class="fmt">MD</span></a></li>
+      </ul>
+    </section>
+
+    <section class="shelf">
+      <div>
+        <div class="tag">Ngăn 03 · Buổi 7–8</div>
+        <h2>Dự giờ, Đề án &amp; Rubric 40/60</h2>
+        <p>Tách biệt phiếu đánh giá giờ dạy 20 điểm (Buổi 7) với Đề án 6 phần Buổi 8 (Slide 20 Ngày 4).</p>
+      </div>
+      <ul>
+        <li><a download href="./phieu-b07-du-gio.md"><span>Phiếu dự giờ hiệu quả sư phạm số &amp; Lộ trình 3 giai đoạn (Buổi 7)</span><span class="fmt">MD</span></a></li>
+        <li><a download href="./mau-de-an-2026-2030.md"><span>Khung Đề án Chuyển đổi số &amp; AI 2026–2030 đủ 6 phần (Buổi 8)</span><span class="fmt">MD</span></a></li>
+        <li><a download href="./rubric-40-60.csv"><span>Bảng tự đối chiếu Rubric 40% Quá trình / 60% Đề án (Bảng 18)</span><span class="fmt">CSV</span></a></li>
+        <li><a download href="./DANH-MUC.md"><span>Danh mục học liệu &amp; ghi chú phạm vi biên soạn</span><span class="fmt">MD</span></a></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">Kho biểu mẫu độc lập · Không chứa tài liệu gốc, slide giảng dạy hay hồ sơ thật của cơ sở giáo dục.</div>
+  </footer>
+</body>
+</html>

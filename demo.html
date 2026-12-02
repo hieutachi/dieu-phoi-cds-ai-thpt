@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trình diễn phòng thực hành · Bàn giảng viên</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./course.js"></script>
+  <script defer src="./labs.js"></script>
+  <script defer src="./demo.js"></script>
+</head>
+<body>
+  <main style="max-width:68rem;margin:0 auto">
+    <header class="toolbar">
+      <span><strong>Trình diễn phòng thực hành</strong> · Chỉ hiển thị bài tập giả lập (không có ghi chú riêng)</span>
+      <div class="toolbar-actions">
+        <select id="demo-session" aria-label="Chọn buổi học" style="width:auto"></select>
+        <select id="demo-level" aria-label="Chọn cấp học" style="width:auto">
+          <option value="mn">Mầm non</option>
+          <option value="th">Tiểu học</option>
+          <option value="thcs" selected>THCS</option>
+          <option value="thpt">THPT</option>
+        </select>
+        <a class="btn-link" href="./index.html">← Về bàn điều phối</a>
+      </div>
+    </header>
+    <div id="demo-root"></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard Quản trị Nhà trường · THPT Minh Khai Xanh (Mẫu Case 07)</title>
+  <style>
+    :root {
+      --bg: #F5F7FA; --surface: #FFFFFF; --surface-2: #F8FAFC;
+      --navy: #0B192C; --navy-2: #1B365D; --blue: #2563EB;
+      --gold: #C59B27; --teal: #0D9488; --red: #DC2626; --amber: #D97706;
+      --ink: #0F172A; --muted: #475569; --line: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+    .bar { height: 4px; background: linear-gradient(90deg, var(--gold), #e5c35c, var(--gold)); }
+    header { background: var(--navy); color: #fff; padding: 1.4rem 1.25rem; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+    .top-flex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .badge { display: inline-block; padding: .22rem .65rem; border-radius: 999px; font-size: .75rem; font-weight: 700; letter-spacing: .04em; background: rgba(197,155,39,.2); color: #FDE68A; border: 1px solid rgba(197,155,39,.45); }
+    h1 { margin: .35rem 0 .2rem; font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
+    .sub { margin: 0; color: #CBD5E1; font-size: .92rem; }
+    main { padding: 1.5rem 0 3rem; }
+    .alert { background: #FEF2F2; border: 1px solid #FECACA; border-left: 4px solid var(--red); border-radius: 10px; padding: .9rem 1.1rem; margin-bottom: 1.25rem; }
+    .alert strong { color: #991B1B; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .9rem; margin-bottom: 1.4rem; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; }
+    .kpi small { display: block; color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .kpi .num { font-size: 1.75rem; font-weight: 800; color: var(--navy-2); margin: .25rem 0; }
+    .kpi .meta { font-size: .78rem; color: var(--muted); }
+    .bar-track { height: 7px; background: #E2E8F0; border-radius: 999px; overflow: hidden; margin-top: .45rem; }
+    .bar-fill { height: 100%; background: var(--blue); border-radius: 999px; }
+    .bar-fill.ok { background: var(--teal); }
+    .bar-fill.warn { background: var(--amber); }
+    .bar-fill.bad { background: var(--red); }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.25rem; }
+    .panel h2 { margin: 0 0 .85rem; font-size: 1.1rem; color: var(--navy); }
+    .org-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .8rem; }
+    .org-card { border: 1px solid var(--line); border-radius: 10px; padding: .85rem; background: var(--surface-2); }
+    .org-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; font-weight: 700; font-size: .92rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: .65rem; margin-bottom: 1rem; align-items: center; }
+    select, input[type="search"] { padding: .5rem .75rem; border: 1px solid #CBD5E1; border-radius: 8px; font: inherit; font-size: .9rem; background: #fff; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: .65rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-2); color: var(--navy); font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .03em; }
+    .table-wrap { overflow-x: auto; }
+    .pill { display: inline-block; padding: .18rem .55rem; border-radius: 999px; font-size: .76rem; font-weight: 700; white-space: nowrap; }
+    .pill.done { background: #CCFBF1; color: #0F766E; }
+    .pill.run { background: #DBEAFE; color: #1D4ED8; }
+    .pill.risk { background: #FEF3C7; color: #B45309; }
+    .pill.late { background: #FEE2E2; color: #B91C1C; }
+    .foot { text-align: center; color: var(--muted); font-size: .82rem; padding-top: .5rem; }
+    a.back { color: #FDE68A; text-decoration: none; font-weight: 600; font-size: .88rem; border: 1px solid rgba(255,255,255,.25); padding: .42rem .8rem; border-radius: 8px; }
+    a.back:hover { background: rgba(255,255,255,.1); }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+  <header>
+    <div class="wrap top-flex">
+      <div>
+        <span class="badge">SẢN PHẨM MẪU CASE 07 · DỮ LIỆU GIẢ LẬP 100%</span>
+        <h1>Dashboard Điều hành Trường THPT Minh Khai Xanh</h1>
+        <p class="sub">Kỳ báo cáo: Tuần 3 tháng 3/2026 · Quy mô: 36 lớp · 1.560 HS · 86 CBGVNV · Nguồn: <code>Du_Lieu_Quan_Tri_KPI_2026.xlsx</code></p>
+      </div>
+      <a class="back" href="../../index.html#agent-lab">← Quay lại AI Agent Lab</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="alert">
+      <strong>3 điểm nóng cần Hiệu trưởng chỉ đạo ngay trong tuần 3 tháng 3/2026:</strong>
+      (1) <strong>NV05 (Tổ Sử – Địa – GDKTPL)</strong>: báo cáo miệng 90% nhưng hệ thống Học bạ số mới ghi 62%, thiếu biên bản 4 GV;
+      (2) <strong>NV12 (Tổ Lý – Công nghệ)</strong>: kiểm kê thiết bị phòng TN mới đạt 35%, quá hạn 06 ngày;
+      (3) <strong>NV03 &amp; NV16</strong>: còn 06 GV chưa kích hoạt chữ ký số và chưa phát hành thông báo phòng chống lừa đảo mạo danh trường.
+    </div>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="panel">
+      <h2>Tiến độ &amp; Điểm Chuyển đổi số theo 09 Tổ / Bộ phận</h2>
+      <div class="org-grid" id="orgGrid"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Danh mục 18 Nhiệm vụ trọng tâm Quý I–II/2026 (Lọc trực tiếp)</h2>
+      <div class="filters">
+        <select id="fOrg" aria-label="Lọc theo tổ"><option value="">Tất cả tổ / bộ phận</option></select>
+        <select id="fStatus" aria-label="Lọc theo trạng thái">
+          <option value="">Tất cả trạng thái</option>
+          <option value="Chậm tiến độ">Chậm tiến độ</option>
+          <option value="Nguy cơ trễ hạn">Nguy cơ trễ hạn</option>
+          <option value="Đang thực hiện">Đang thực hiện</option>
+          <option value="Hoàn thành">Hoàn thành</option>
+        </select>
+        <input id="fQuery" type="search" placeholder="Tìm theo tên nhiệm vụ, người phụ trách...">
+        <span id="fCount" style="color:var(--muted);font-size:.86rem;margin-left:auto"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mã</th><th>Nhiệm vụ</th><th>Đơn vị</th><th>Phụ trách</th><th>Hạn</th><th>Tiến độ</th><th>Trạng thái</th><th>Ghi chú rủi ro</th>
+            </tr>
+          </thead>
+          <tbody id="taskBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="foot">Tài liệu tham khảo &amp; sản phẩm mẫu chạy thử từ dữ liệu giả lập Trường THPT Minh Khai Xanh · 100% hoạt động ngoại tuyến trên trình duyệt.</p>
+  </main>
+
+  <script>
+    const KPIS = [
+      { id: 'KPI-01', name: 'Đối soát Đề án 06 & Học bạ số', target: 100, val: 88.5, note: 'Mục tiêu: 100% trước 25/03' },
+      { id: 'KPI-02', name: 'GV kích hoạt chữ ký số', target: 100, val: 91.9, note: '68/74 GV (còn 06 GV mới)' },
+      { id: 'KPI-03', name: 'Văn bản ký số đúng hạn eOffice', target: 95, val: 92.0, note: 'Mục tiêu: 95%' },
+      { id: 'KPI-04', name: 'Bỏ sổ giấy trùng lặp', target: 60, val: 42.0, note: 'Mục tiêu: 60% (cần tinh gọn)' },
+      { id: 'KPI-05', name: 'Đầu việc Quý I đúng tiến độ', target: 85, val: 72.2, note: '13/18 đầu việc ổn định' },
+      { id: 'KPI-06', name: 'HS K12 Khá/Tốt thi thử đợt 1', target: 78, val: 74.5, note: '42 HS cần phụ đạo Toán/Anh' }
+    ];
+    const ORGS = [
+      { code: 'TO-HOA-SINH', name: 'Tổ Hóa – Sinh', pct: 100, cds: 93, risk: 0 },
+      { code: 'TO-NN', name: 'Tổ Ngoại ngữ', pct: 100, cds: 92, risk: 0 },
+      { code: 'TO-TD-NT', name: 'Tổ GDTC – QP&AN – Nghệ thuật', pct: 90, cds: 79, risk: 0 },
+      { code: 'TO-VAN', name: 'Tổ Ngữ văn', pct: 88, cds: 85, risk: 0 },
+      { code: 'TO-TOAN-TIN', name: 'Tổ Toán – Tin', pct: 87.5, cds: 91, risk: 0 },
+      { code: 'TO-VP', name: 'Tổ Văn phòng – Giáo vụ', pct: 79.7, cds: 81, risk: 1 },
+      { code: 'TO-SU-DIA', name: 'Tổ Sử – Địa – GDKTPL', pct: 62, cds: 68, risk: 1 },
+      { code: 'BGH', name: 'Ban Giám hiệu', pct: 57.5, cds: 84, risk: 2 },
+      { code: 'TO-LY-CN', name: 'Tổ Vật lý – Công nghệ', pct: 56.5, cds: 72, risk: 1 }
+    ];
+    const TASKS = [
+      ['NV01','Đối soát mã định danh Đề án 06 khối 12 (510 HS)','TO-VP','Lê Thị Ngọc','2026-03-25',98,'Đang thực hiện','Còn 10 HS chờ cập nhật CCCD mới'],
+      ['NV02','Đối soát mã định danh Đề án 06 khối 10–11 (1.050 HS)','TO-VP','Lê Thị Ngọc','2026-03-25',86,'Đang thực hiện','Cần đôn đốc GVCN 4 lớp 10'],
+      ['NV03','Kích hoạt chữ ký số cho 06 GV mới tuyển/chuyển về','BGH','Lê Hoàng Nam','2026-03-28',50,'Nguy cơ trễ hạn','3/6 GV chưa hoàn tất hồ sơ cấp chứng thư số'],
+      ['NV04','Nhập & đối soát điểm Học bạ số – Tổ Toán Tin','TO-TOAN-TIN','Phạm Quốc Dũng','2026-03-24',95,'Đang thực hiện','Đúng tiến độ'],
+      ['NV05','Nhập & đối soát điểm Học bạ số – Tổ Sử Địa GDKTPL','TO-SU-DIA','Hoàng Văn Bình','2026-03-24',62,'Chậm tiến độ','Báo cáo tổ ghi 90% nhưng hệ thống mới 62%, thiếu biên bản 4 GV'],
+      ['NV06','Nhập & đối soát điểm Học bạ số – Tổ Hóa Sinh','TO-HOA-SINH','Đỗ Thị Thu Hà','2026-03-24',100,'Hoàn thành','100% GV đã ký kiểm tra'],
+      ['NV07','Nhập & đối soát điểm Học bạ số – Tổ Ngữ văn','TO-VAN','Nguyễn Thị Mai Anh','2026-03-24',88,'Đang thực hiện','Còn 1 GV chưa có chữ ký số'],
+      ['NV08','Nhập & đối soát điểm Học bạ số – Tổ Ngoại ngữ','TO-NN','Bùi Thị Hạnh','2026-03-24',100,'Hoàn thành','Hoàn thành sớm 4 ngày'],
+      ['NV09','Nhập & đối soát điểm Học bạ số – Tổ Lý Công nghệ','TO-LY-CN','Vũ Minh Tuấn','2026-03-24',78,'Đang thực hiện','Cần hỗ trợ 1 GV kích hoạt ký số'],
+      ['NV10','Xây dựng phương án 06 tổ hợp môn lớp 10 (2026–2027)','BGH','Trần Thị Lan Hương','2026-04-05',70,'Đang thực hiện','Cần chốt định mức GV Tin & Mỹ thuật'],
+      ['NV11','Thiết kế biểu mẫu đăng ký tổ hợp có Data Validation','TO-TOAN-TIN','Phạm Quốc Dũng','2026-03-29',80,'Đang thực hiện','Đang chạy thử nghiệm nội bộ'],
+      ['NV12','Kiểm kê & dán mã QR thiết bị phòng TN Lý – Công nghệ','TO-LY-CN','Vũ Minh Tuấn','2026-03-09',35,'Chậm tiến độ','Quá hạn 06 ngày do trùng lịch chấm thi thử & GV nghỉ ốm'],
+      ['NV13','Tự đánh giá chỉ số CĐS Quý I theo QĐ 4725/QĐ-BGDĐT','BGH','Lê Hoàng Nam','2026-03-30',60,'Đang thực hiện','Thiếu minh chứng số hóa từ Tổ Sử-Địa và Tổ TD-NT'],
+      ['NV14','Rà soát bãi bỏ sổ giấy trùng lặp tại 7 tổ chuyên môn','TO-VP','Lê Thị Ngọc','2026-03-28',55,'Nguy cơ trễ hạn','Giáo viên vẫn nộp song song bản giấy + Zalo + Drive'],
+      ['NV15','Phân tích phổ điểm thi thử TN THPT đợt 1 (510 HS K12)','BGH','Trần Thị Lan Hương','2026-03-22',100,'Hoàn thành','Đã phân loại 42 HS cần phụ đạo trọng tâm Toán/Anh'],
+      ['NV16','Ban hành thông báo phòng chống lừa đảo mạo danh trường','BGH','Nguyễn Minh Quang','2026-03-20',40,'Nguy cơ trễ hạn','Chưa chốt bản dự thảo gửi phụ huynh qua 01 kênh chính thống'],
+      ['NV17','Tập huấn sử dụng AI an toàn (Luật 91/2025/QH15)','BGH','Lê Hoàng Nam','2026-04-15',25,'Đang thực hiện','Đang chuẩn bị học liệu theo TT 18/2026/TT-BGDĐT'],
+      ['NV18','Cập nhật hồ sơ thi đua & sáng kiến kinh nghiệm số','TO-TD-NT','Trần Quốc Khánh','2026-03-27',90,'Đang thực hiện','Ổn định']
+    ];
+
+    const clsPct = p => p >= 90 ? 'ok' : (p >= 70 ? '' : (p >= 55 ? 'warn' : 'bad'));
+    const pillCls = s => s === 'Hoàn thành' ? 'done' : (s === 'Đang thực hiện' ? 'run' : (s === 'Nguy cơ trễ hạn' ? 'risk' : 'late'));
+
+    document.getElementById('kpiGrid').innerHTML = KPIS.map(k => `
+      <div class="kpi">
+        <small>${k.id} · ${k.name}</small>
+        <div class="num">${k.val}%</div>
+        <div class="meta">${k.note}</div>
+        <div class="bar-track"><div class="bar-fill ${clsPct(k.val / k.target * 100)}" style="width:${Math.min(100, k.val)}%"></div></div>
+      </div>
+    `).join('');
+
+    document.getElementById('orgGrid').innerHTML = ORGS.map(o => `
+      <div class="org-card">
+        <div class="org-head"><span>${o.name}</span><span>${o.pct}%</span></div>
+        <div class="bar-track"><div class="bar-fill ${clsPct(o.pct)}" style="width:${o.pct}%"></div></div>
+        <div style="display:flex;justify-content:space-between;margin-top:.45rem;font-size:.78rem;color:var(--muted)">
+          <span>Điểm CĐS: <strong>${o.cds}/100</strong></span>
+          <span>${o.risk ? `<strong style="color:var(--red)">${o.risk} việc cần can thiệp</strong>` : 'Ổn định'}</span>
+        </div>
+      </div>
+    `).join('');
+
+    const fOrg = document.getElementById('fOrg');
+    ORGS.forEach(o => { const opt = document.createElement('option'); opt.value = o.code; opt.textContent = `${o.code} — ${o.name}`; fOrg.appendChild(opt); });
+
+    function renderTasks() {
+      const org = fOrg.value, st = document.getElementById('fStatus').value, q = document.getElementById('fQuery').value.trim().toLowerCase();
+      const rows = TASKS.filter(t => (!org || t[2] === org) && (!st || t[6] === st) && (!q || (t[0]+t[1]+t[3]+t[7]).toLowerCase().includes(q)));
+      document.getElementById('fCount').textContent = `Hiển thị ${rows.length}/${TASKS.length} nhiệm vụ`;
+      document.getElementById('taskBody').innerHTML = rows.map(t => `
+        <tr>
+          <td><strong>${t[0]}</strong></td>
+          <td>${t[1]}</td>
+          <td><code>${t[2]}</code></td>
+          <td>${t[3]}</td>
+          <td style="white-space:nowrap">${t[4]}</td>
+          <td style="min-width:90px"><strong>${t[5]}%</strong><div class="bar-track"><div class="bar-fill ${clsPct(t[5])}" style="width:${t[5]}%"></div></div></td>
+          <td><span class="pill ${pillCls(t[6])}">${t[6]}</span></td>
+          <td>${t[7]}</td>
+        </tr>
+      `).join('');
+    }
+    fOrg.onchange = document.getElementById('fStatus').onchange = document.getElementById('fQuery').oninput = renderTasks;
+    renderTasks();
+  </script>
+</body>
+</html>

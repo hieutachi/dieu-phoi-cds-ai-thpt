@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Instructor Guide · AI Agent Lab (Dành riêng cho Giảng viên)</title>
+  <style>
+    :root {
+      --bg: #F5F7FA; --surface: #FFFFFF; --surface-2: #F8FAFC;
+      --navy: #0B192C; --navy-2: #1B365D; --blue: #2563EB;
+      --gold: #C59B27; --teal: #0D9488; --red: #DC2626;
+      --ink: #0F172A; --muted: #475569; --line: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .bar { height: 4px; background: linear-gradient(90deg, var(--gold), #e5c35c, var(--gold)); }
+    header { background: var(--navy); color: #fff; padding: 1.25rem 1.25rem; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+    .flex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+    .badge { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .74rem; font-weight: 700; background: rgba(220,38,38,.22); color: #FECACA; border: 1px solid rgba(252,165,165,.45); }
+    h1 { margin: .35rem 0 .2rem; font-size: clamp(1.25rem, 2.3vw, 1.7rem); }
+    .sub { margin: 0; color: #CBD5E1; font-size: .9rem; }
+    main { padding: 1.35rem 0 3rem; }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.2rem; }
+    .pill-btn { padding: .48rem .85rem; border: 1px solid #CBD5E1; border-radius: 8px; background: #fff; color: var(--navy); font: inherit; font-size: .86rem; font-weight: 600; cursor: pointer; }
+    .pill-btn[aria-pressed="true"] { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.15rem; }
+    .panel h2 { margin: 0 0 .6rem; font-size: 1.05rem; color: var(--navy); }
+    .kicker { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); margin: 0 0 .25rem; }
+    .private { border-left: 4px solid var(--gold); background: #FFFBEB; }
+    .backup { border-left: 4px solid var(--red); background: #FEF2F2; }
+    .prompt-box { background: #0B192C; color: #F8FAFC; padding: .95rem; border-radius: 10px; white-space: pre-wrap; font-size: .88rem; line-height: 1.5; margin: .5rem 0; }
+    .btn { display: inline-block; padding: .48rem .9rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #fff; color: var(--navy); font: inherit; font-size: .86rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn.gold { background: var(--gold); color: #0B192C; border-color: var(--gold); }
+    ul { margin: .35rem 0 0; padding-left: 1.2rem; }
+    li { margin-bottom: .3rem; }
+    /* Projection Mode (only shows public prompt + task, hides private cues) */
+    body.present-mode .private-only { display: none !important; }
+    body.present-mode main { max-width: 1050px; }
+    body.present-mode .prompt-box { font-size: 1.18rem; padding: 1.35rem; line-height: 1.65; }
+    body.present-mode h1 { font-size: 2rem; }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+  <header>
+    <div class="wrap flex">
+      <div>
+        <span class="badge">NỘI BỘ GIẢNG VIÊN · KHÔNG HIỂN THỊ CHO HỌC VIÊN</span>
+        <h1>Instructor Guide – AI Agent Lab (Module 2 · Buổi 1 &amp; Buổi 2)</h1>
+        <p class="sub">Kịch bản điều phối, điểm tạo bất ngờ, phương án dự phòng mất mạng và chế độ trình chiếu Demo cho 08 Case Study + 01 Demo tổng hợp.</p>
+      </div>
+      <div class="flex">
+        <button type="button" id="btnPresent" class="btn gold">Bật chế độ Trình chiếu Demo</button>
+        <a class="btn" href="./index.html">← Bàn giảng viên</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="nav-pills" id="caseNav"></div>
+    <div id="stage"></div>
+  </main>
+
+  <script>
+    const GUIDES = [
+      {
+        code: 'CASE 01',
+        session: 'Buổi 1 · 25 phút',
+        title: 'Trợ lý đọc và xử lý văn bản đến',
+        pedagogy: 'Phá vỡ tâm lý e ngại công nghệ ngay 15 phút đầu: cho Hiệu trưởng thấy chỉ cần thả 3 file công văn vào 1 thư mục, AI Agent đọc trọn và trả bảng bút phê trong 90 giây.',
+        hook: 'Hỏi cả lớp: "Sáng thứ Hai nhận liền 3 công văn của Sở, thầy cô mất bao lâu để lọc đủ hạn chính lẫn hạn phụ giấu trong đoạn văn? Hãy bấm giờ xem AI Agent làm trong bao lâu."',
+        demoSteps: [
+          'Mở thư mục CASE_01 cho cả lớp thấy đúng 3 file DOCX trong 02_VAN_BAN_DEN/.',
+          'Dán Prompt 01 → để Agent tự đọc và liệt kê 3 công văn.',
+          'Dán Prompt 03 → mở trực tiếp 10_OUTPUT/01_Danh_Sach_Nhiem_Vu_But_Phe.csv bằng Excel.'
+        ],
+        prompt: 'Đọc toàn bộ 03 công văn trong 02_VAN_BAN_DEN/ và Hồ sơ trường trong 01_HO_SO_NHA_TRUONG/. Tạo 10_OUTPUT/01_Tong_Hop_Van_Ban_Den_T3_2026.md tóm tắt từng công văn, tách rõ hạn chính & hạn phụ (25/03, 28/03, 30/03, 05/04), gắn đúng Phó HT phụ trách và ghi rõ điểm lưu ý tuân thủ Luật 91/2025/QH15. Không sửa tệp gốc.',
+        wowPoints: [
+          'AI nhặt trúng hạn phụ 28/03/2026 (06 GV chưa kích hoạt chữ ký số) vốn rất dễ bị sót khi đọc lướt.',
+          'AI gắn đúng thẩm quyền Phó HT Trần Thị Lan Hương vs Phó HT Lê Hoàng Nam từ file Hồ sơ trường.'
+        ],
+        discussion: 'Nếu giao việc này cho Văn thư + AI Agent làm nháp trước 8h00 sáng thứ Hai, Hiệu trưởng chỉ mất 3 phút kiểm tra và phê duyệt bút phê — thầy cô thấy rủi ro lớn nhất cần kiểm soát là gì?',
+        backup: 'Nếu mất mạng/Agent chậm: mở trực tiếp mục "Sản phẩm mẫu" trên bảng này hoặc chiếu file CSV mẫu đã chạy sẵn; tập trung thảo luận cách kiểm tra hạn phụ.',
+        diff: 'Mới bắt đầu: chỉ cần chạy Prompt 01 & 03. Trung bình: chạy đủ 5 bước. Nòng cốt: chạy thêm Prompt Nâng cao soạn thông báo phòng chống lừa đảo mạo danh.'
+      },
+      {
+        code: 'CASE 02',
+        session: 'Buổi 1 · 30 phút',
+        title: 'Kiểm tra hồ sơ và căn cứ pháp lý',
+        pedagogy: 'Xây dựng tư duy phản biện & an toàn pháp lý: AI là "máy dò mìn" cực nhanh cho Hiệu trưởng trước khi đặt bút ký, nhưng KHÔNG thay thế thẩm quyền pháp lý.',
+        hook: 'Đưa dự thảo Kế hoạch Học bạ số HK II lên màn hình hỏi: "Nhìn qua thể thức rất đẹp — nếu Văn phòng trình ký gấp cuối giờ chiều, thầy cô có ký không?" (Chờ vài ý kiến rồi cho Agent rà soát).',
+        demoSteps: [
+          'Mở nhanh Du_Thao_Ke_Hoach_Hoc_Ba_So_HK2_CO_LOI.docx cho lớp thấy dòng thu ảnh CCCD qua Zalo & hạn 05/04.',
+          'Chạy Prompt 02 đối chiếu với 03_CAN_CU_PHAP_LY/Danh_Muc_Can_Cu_Phap_Ly_Da_Xac_Minh_2026.md.',
+          'Chiếu bảng 6 lỗi nghiêm trọng AI vừa bắt được (kể cả QĐ 999/QĐ-BGDĐT bịa).'
+        ],
+        prompt: 'Đối chiếu 02 dự thảo trong 04_KE_HOACH_NHA_TRUONG/ và 05_PHAN_CONG_NHIEM_VU/ với 03_CAN_CU_PHAP_LY/Danh_Muc_Can_Cu_Phap_Ly_Da_Xac_Minh_2026.md và CV_218_SGD_HocBaSo_2026.docx. Lập bảng 5 cột chỉ rõ mọi căn cứ cũ, căn cứ chưa xác minh, vi phạm Luật 91/2025/QH15 và mâu thuẫn thời hạn, ghi vào 10_OUTPUT/02_Bao_Cao_Ra_Soat_Phap_Ly.md.',
+        wowPoints: [
+          'Bắt sống lỗi trễ 11 ngày (05/04 vs 25/03) và lỗi vi phạm Luật 91/2025/QH15 (gửi ảnh CCCD 1.560 HS qua nhóm Zalo).',
+          'Bắt lỗi căn cứ bịa "QĐ 999/QĐ-BGDĐT" và nhầm TT 02/2025 (học sinh) với TT 18/2026 (nhà giáo).'
+        ],
+        discussion: 'Tại sao ta phải cung cấp thư mục 03_CAN_CU_PHAP_LY/ làm "neo sự thật" thay vì hỏi trống không "Văn bản này có đúng luật không?"',
+        backup: 'Chiếu sẵn bảng 6 lỗi trong phần Ví dụ mẫu; cho lớp tự thử tìm 6 lỗi trong 3 phút rồi so đối chiếu.',
+        diff: 'Mới bắt đầu: chạy rà soát 1 file Kế hoạch Học bạ số. Trung bình: rà cả 2 dự thảo. Nòng cốt: soạn thêm phiếu phản hồi trả Tổ Văn phòng.'
+      },
+      {
+        code: 'CASE 03',
+        session: 'Buổi 1 · 30 phút',
+        title: 'Từ công văn đến kế hoạch triển khai',
+        pedagogy: 'Rèn kỹ năng chuyển chỉ đạo chung chung thành bảng phân công đo đếm được (có hạn lùi, nguồn lực thật và tiêu chí nghiệm thu cụ thể).',
+        hook: 'Hỏi lớp: "Bài toán đau đầu nhất mùa tuyển sinh lớp 10 THPT Hà Nội là gì?" → Đúng: mở tổ hợp môn mà chỉ có 01 GV Mỹ thuật, 01 GV Âm nhạc và thiếu GV Tin!',
+        demoSteps: [
+          'Cho Agent đọc CV 245 + file CSV cơ cấu tổ chức 86 CBGVNV.',
+          'Dừng lại ở Prompt 02 cho cả lớp xem điểm dừng phê duyệt của Hiệu trưởng.',
+          'Tạo file CSV bảng phân công & kiểm tra cột Tiêu chí nghiệm thu.'
+        ],
+        prompt: 'Từ CV_245_SGD_ToHopLop10_2026.docx và co_cau_to_chuc_minh_khai_xanh.csv, lập Kế hoạch triển khai theo lịch lùi từ mốc 05/04/2026 (lưu ý chỉ có 01 GV Mỹ thuật, 01 GV Âm nhạc, thiếu 01 GV Tin). Xuất 10_OUTPUT/03_Ke_Hoach_To_Hop_Mon_Lop10_2026_2027.md và 10_OUTPUT/03_Bang_Phan_Cong_Va_Nghiem_Thu.csv.',
+        wowPoints: [
+          'Agent tự tính trần số lớp cho môn Mỹ thuật/Âm nhạc dựa trên số liệu thật trong CSV.',
+          'Tiêu chí nghiệm thu là sản phẩm cụ thể chứ không chung chung.'
+        ],
+        discussion: 'Điểm khác biệt lớn nhất khi AI có đọc file CSV cơ cấu nhân sự của trường so với việc hỏi ChatGPT thông thường là gì?',
+        backup: 'Mở khung kế hoạch 4 giai đoạn mẫu và cho các nhóm thảo luận chỉnh sửa cột Tiêu chí nghiệm thu.',
+        diff: 'Mới bắt đầu: tập trung sửa cột Hạn & Người chủ trì. Nòng cốt: chạy thêm kịch bản lệch nguyện vọng 70% KHTN.'
+      },
+      {
+        code: 'CASE 04',
+        session: 'Buổi 1 · 30 phút',
+        title: 'Hiệu trưởng giao việc và tinh gọn quy trình',
+        pedagogy: 'Dùng AI làm "tư vấn quản trị tinh gọn": bóc tách quy trình 9 bước rườm rà thành 4 bước số hóa + Ma trận RACI chuẩn (mỗi bước chỉ 1 chữ A).',
+        hook: 'Đọc to Bước 9 của quy trình cũ: "Hiệu trưởng ký duyệt bản giấy cuối cùng rồi Văn thư scan ngược lại thành PDF để lưu máy tính" — cả hội trường sẽ bật cười vì quá giống thực tế!',
+        demoSteps: [
+          'Chiếu 9 bước hiện tại (mất 11 ngày, 3 bản giấy + Zalo + Drive).',
+          'Chạy Prompt 02–03 tạo bảng So sánh Trước/Sau & Ma trận RACI.',
+          'Chạy Prompt 04 kiểm tra lỗi "2 chữ A trong cùng 1 hàng".'
+        ],
+        prompt: 'Phân tích 9 bước trong 05_PHAN_CONG_NHIEM_VU/Quy_Trinh_Hien_Tai_Nop_Duyet_Ho_So_Chuyen_Mon.docx. Chỉ rõ 4 điểm trùng lặp gây kéo dài 11 ngày, đề xuất quy trình 4 bước số hóa (tận dụng eOffice sẵn có, có phương án chuyển tiếp cho 06 GV chưa kích hoạt chữ ký số) và xuất Ma trận RACI (mỗi hàng đúng 1 chữ A) vào 10_OUTPUT/.',
+        wowPoints: [
+          'Cắt thời gian từ 11 ngày xuống ≤ 4 ngày mà không tốn 1 đồng mua phần mềm mới.',
+          'Tự xử lý tình huống thực tế: 06 GV mới chưa có chữ ký số.'
+        ],
+        discussion: 'Khi bỏ nộp song song bản giấy, rào cản lớn nhất ở trường thầy cô nằm ở công nghệ hay ở tâm lý sợ thiếu minh chứng khi thanh tra?',
+        backup: 'Chiếu sơ đồ 4 bước mẫu và kiểm tra thử 1 hàng RACI trực tiếp trên bảng.',
+        diff: 'Mới bắt đầu: đọc bảng so sánh Trước–Sau. Nòng cốt: tạo thêm tờ hướng dẫn 1 trang cho 74 giáo viên.'
+      },
+      {
+        code: 'CASE 05',
+        session: 'Buổi 2 · 30 phút',
+        title: 'Trợ lý kiểm tra tiến độ công việc',
+        pedagogy: 'Khẳng định giá trị cốt lõi của quản trị dữ liệu: đối chiếu chéo báo cáo Word (định tính/ước lượng) với bảng dữ liệu hệ thống (CSV/Excel) để chống "báo cáo đẹp trên giấy".',
+        hook: 'Hỏi lớp: "Tổ Sử-Địa vừa nộp báo cáo Word ghi đạt 90% Học bạ số — nhưng hãy xem chuyện gì xảy ra khi AI đối chiếu file Word đó với bảng CSV hệ thống!"',
+        demoSteps: [
+          'Mở nhanh BC_To_Su_Dia_T3_2026.docx (ghi 90%) rồi mở tien_do_nhiem_vu_2026.csv (ghi 62%).',
+          'Chạy Prompt 03 xuất bảng Kanban 18 nhiệm vụ & danh sách 5 việc đỏ.',
+          'Chạy Prompt 05 sinh 3 tin nhắn đôn đốc ngắn dưới 80 chữ gửi 3 đầu mối.'
+        ],
+        prompt: 'Đối chiếu 18 nhiệm vụ trong 07_DU_LIEU_QUAN_TRI/tien_do_nhiem_vu_2026.csv với 03 báo cáo tổ trong 06_BAO_CAO_TIEN_DO/. Lập bảng Kanban 4 cột, chỉ rõ mọi chênh lệch số liệu giữa báo cáo Word và hệ thống CSV, và tạo 10_OUTPUT/05_Danh_Sach_Can_Thiep_Khan.csv.',
+        wowPoints: [
+          'Bắt ngay cú lệch 28% (90% vs 62%) của Tổ Sử-Địa và chỉ rõ thiếu 4 biên bản GV.',
+          'Nhắc đúng NV12 quá hạn 6 ngày của Tổ Lý-CN kèm nguyên nhân ốm đau + trùng lịch thi thử.'
+        ],
+        discussion: 'Thầy cô thấy cách nhắn tin đôn đốc dựa trên bằng chứng đối chiếu (không quy chụp cảm tính) giúp giảm áp lực giao tiếp với Tổ trưởng ra sao?',
+        backup: 'Chiếu kết quả kiểm đếm 3 Hoàn thành / 10 Đang làm / 3 Nguy cơ / 2 Chậm và thảo luận 3 mẫu tin nhắn.',
+        diff: 'Mới bắt đầu: kiểm đếm 5 việc đỏ. Nòng cốt: phân tích chuỗi rủi ro dây chuyền từ NV03 (6 GV chưa có chữ ký số).'
+      },
+      {
+        code: 'CASE 06',
+        session: 'Buổi 2 · 30 phút',
+        title: 'Trợ lý chuẩn bị giao ban Ban Giám hiệu',
+        pedagogy: 'Chuyển đổi cuộc họp giao ban từ "đọc báo cáo 2 tiếng" sang "họp ra quyết định 60 phút" bằng Báo cáo điều hành 1 trang.',
+        hook: 'Hỏi: "Chiều Chủ nhật thầy cô mất mấy tiếng để ghép biên bản tuần trước, công văn mới và báo cáo các tổ chuẩn bị họp sáng thứ Hai?"',
+        demoSteps: [
+          'Chạy Prompt 01 để Agent tự rà soát 4 kết luận từ Biên bản giao ban Tuần 2.',
+          'Chạy Prompt 03 tạo 06_Bao_Cao_Dieu_Hanh_1_Trang.md và kịch bản họp 60 phút.',
+          'Nhấn mạnh 4 mục Hiệu trưởng cần chọn Phương án A/B tại bàn họp.'
+        ],
+        prompt: 'Tổng hợp Biên bản Tuần 2 (08_BIEN_BAN_CUOC_HOP/), CV 218, CV 260, báo cáo tổ và 02 file CSV (tien_do_nhiem_vu_2026.csv, kpi_tong_hop_2026.csv). Tạo 10_OUTPUT/06_Bao_Cao_Dieu_Hanh_1_Trang.md (dưới 450 chữ) và 10_OUTPUT/06_Chuong_Trinh_Hop_Va_Quyet_Dinh_BGH.md đúng 60 phút gồm 4 quyết định cần BGH chốt.',
+        wowPoints: [
+          'Báo cáo gọn đúng 1 trang A4 nhưng giữ chính xác cả 6 con số KPI.',
+          'Gợi ý sẵn 4 quyết định có phương án A/B, tuyệt đối không tự quyết thay Hiệu trưởng.'
+        ],
+        discussion: 'Nếu tuần nào thư ký cũng chuẩn bị sẵn Báo cáo 1 trang + 4 quyết định A/B trước khi họp 1 ngày, cuộc họp BGH ở trường thầy cô sẽ tiết kiệm được bao nhiêu phút?',
+        backup: 'Chiếu khung chương trình 60 phút mẫu và cho 2 Hiệu trưởng đóng vai chủ trì thử chốt Q1 & Q2.',
+        diff: 'Mới bắt đầu: tập trung đọc Báo cáo 1 trang. Nòng cốt: tạo thêm khung Biên bản kết luận điền sẵn cho thư ký.'
+      },
+      {
+        code: 'CASE 07',
+        session: 'Buổi 2 · 35 phút (ĐIỂM NHẤN WOW)',
+        title: 'Xây dựng Dashboard quản trị nhà trường',
+        pedagogy: 'Khoảnh khắc tạo ấn tượng mạnh nhất khóa học: chứng minh Hiệu trưởng KHÔNG cần biết 1 dòng code vẫn có thể đặt hàng và nghiệm thu một Dashboard HTML tương tác chạy offline.',
+        hook: 'Mở file CSV thô toàn chữ và số, hỏi lớp: "Đưa bảng này lên máy chiếu họp Hội đồng sư phạm thì ai nhìn nổi? Trong 3 phút tới, chúng ta sẽ biến nó thành Dashboard điều hành tương tác bằng tiếng Việt thuần!"',
+        demoSteps: [
+          'Dán Prompt 03 yêu cầu tạo 10_OUTPUT/07_Dashboard_Quan_Tri_THPT_Minh_Khai_Xanh.html (nhấn mạnh: 100% offline, không CDN ngoài).',
+          'Mở trực tiếp file HTML vừa sinh trên Chrome, bấm lọc "Tổ Sử – Địa", lọc "Chậm tiến độ".',
+          'Cho lớp thấy ngay sự khác biệt khi Hiệu trưởng đóng vai "Khách hàng nghiệm thu" chứ không phải lập trình viên.'
+        ],
+        prompt: 'Từ 03 tệp CSV trong 07_DU_LIEU_QUAN_TRI/, xây dựng 1 tệp HTML duy nhất 10_OUTPUT/07_Dashboard_Quan_Tri_THPT_Minh_Khai_Xanh.html chạy 100% ngoại tuyến (không dùng CDN ngoài, không fetch()). Gồm: Khối cảnh báo nóng (NV05, NV12, NV03, NV16), 6 thẻ KPI, tiến độ 9 tổ/bộ phận và bảng 18 nhiệm vụ có lọc theo Tổ, Trạng thái và Tìm kiếm.',
+        wowPoints: [
+          'Chạy tức thì bằng file:// kể cả khi rút dây mạng.',
+          'Lọc mượt mà 1 chạm khi họp giao ban, có nút In báo cáo giao ban.'
+        ],
+        discussion: 'Thầy cô thấy 2 tiêu chí nghiệm thu quan trọng nhất khi nhận Dashboard từ AI là gì? (1. Số liệu khớp 100% file nguồn, 2. Không phụ thuộc link mạng ngoài).',
+        backup: 'Mở trực tiếp sản phẩm mẫu đã dựng sẵn tại ./resources/agent-lab/dashboard-minh-khai-xanh.html (chạy offline 100%).',
+        diff: 'Mới bắt đầu: mở thử Dashboard mẫu & thực hành nghiệm thu bằng Checklist. Trung bình: tự chạy Prompt 03 sinh file HTML. Nòng cốt: thêm nút nạp file CSV tháng sau.'
+      },
+      {
+        code: 'CASE 08',
+        session: 'Buổi 2 · 30 phút',
+        title: 'Đánh giá hiệu quả triển khai và tham mưu ra quyết định',
+        pedagogy: 'Nâng tầm AI từ "thư ký tổng hợp" lên "chuyên gia phân tích nguyên nhân gốc" giúp Hiệu trưởng tách lỗi hệ thống khỏi lỗi cá nhân và lập kế hoạch 30 ngày.',
+        hook: 'Chỉ lên KPI-04 (Bỏ sổ giấy trùng lặp mới đạt 42%/60%): "Nếu chỉ phê bình giáo viên chưa chịu bỏ sổ giấy thì có giải quyết được không, hay nguyên nhân nằm ở chính quy trình 9 bước?"',
+        demoSteps: [
+          'Chạy Prompt 02 yêu cầu AI tách nguyên nhân khách quan vs nguyên nhân hệ thống.',
+          'Chạy Prompt 03 tạo Báo cáo tham mưu + Kế hoạch hành động 30 ngày (4 tuần).',
+          'Chạy Prompt 04 kiểm tra phân biệt Dữ kiện – Giả định – Đề xuất.'
+        ],
+        prompt: 'Đối chiếu Kế hoạch năm học (04_), 03 báo cáo tổ (06_) và 03 tệp CSV (07_). Chẩn đoán nguyên nhân gốc khiến 4/6 KPI chưa đạt (tách Khách quan vs Hệ thống), đề xuất 3 quyết sách tham mưu và xuất 10_OUTPUT/08_Ke_Hoach_Hanh_Dong_30_Ngay.csv chia theo 4 tuần có chỉ số đầu ra đo được.',
+        wowPoints: [
+          'Chỉ ra 3 nút thắt hệ thống (6 chữ ký số, báo cáo ước lượng qua chat, quy trình 3 bản) thay vì đổ lỗi chung chung.',
+          'Nhắc đủ việc phụ đạo 42 HS khối 12 từ NV15.'
+        ],
+        discussion: 'Giữa 3 quyết sách AI đề xuất cho 30 ngày tới, nếu nguồn lực chỉ đủ làm trước 1 việc ngay tuần sau, thầy cô sẽ chọn việc nào và vì sao?',
+        backup: 'Chiếu mẫu 3 nguyên nhân gốc & kế hoạch 4 tuần; tổ chức thảo luận nhanh 5 phút theo bàn.',
+        diff: 'Mới bắt đầu: phân tích 3 nguyên nhân gốc. Nòng cốt: chạy thêm Kịch bản "Không hành động (Do-Nothing Risk)" vào tháng 5–6.'
+      },
+      {
+        code: 'DEMO TỔNG HỢP',
+        session: 'Cuối Buổi 2 · 45 phút',
+        title: 'MỘT NGÀY LÀM VIỆC CỦA HIỆU TRƯỞNG CÙNG AI AGENT',
+        pedagogy: 'Kết nối toàn bộ 8 Case thành 1 mạch điều hành liên hoàn trên 1 thư mục duy nhất, khắc sâu cơ chế "3 Chốt phê duyệt của Hiệu trưởng" và "Nhật ký điều hành Agent".',
+        hook: 'Tuyên bố: "Bây giờ chúng ta ghép tất cả lại thành 1 ngày thứ Hai thực thụ của Hiệu trưởng Nguyễn Minh Quang từ 08h00 sáng đến 17h00 chiều trong đúng 01 thư mục duy nhất!"',
+        demoSteps: [
+          'Chạy Prompt 01: cho cả lớp thấy Agent tự lập 00_NHAT_KY_DIEU_HANH_AGENT.md.',
+          'Chạy Prompt 02 (Chặng Sáng) → DỪNG ở Chốt 1 hỏi cả lớp "Hiệu trưởng có duyệt không?".',
+          'Chạy Prompt 03–04 (Chặng Trưa & Chiều) → mở 03_Dashboard_Hieu_Truong.html & 04_Ho_So_Giao_Ban.',
+          'Chạy Prompt 05 (Nghiệm thu cuối ngày) → mở lại Nhật ký xác nhận 0 tệp gốc bị sửa.'
+        ],
+        prompt: 'Chạy lần lượt chuỗi 05 Prompt của bài DEMO TỔNG HỢP trên gói DEMO_TONG_HOP.zip — luôn dừng lại tại 3 Chốt phê duyệt (Sau Chặng Sáng, Sau Chặng Trưa, Nghiệm thu Cuối ngày) và cập nhật đầy đủ vào 10_OUTPUT/00_NHAT_KY_DIEU_HANH_AGENT.md.',
+        wowPoints: [
+          '1 thư mục duy nhất sinh ra trọn bộ 5 sản phẩm liên kết chặt chẽ từ sáng đến chiều.',
+          'Cơ chế Nhật ký + 3 Chốt kiểm soát chứng minh AI là trợ lý ngoan, Hiệu trưởng luôn cầm lái.'
+        ],
+        discussion: 'Sau 2 buổi thực hành AI Agent Lab, đâu là 1 đầu việc cụ thể tại trường mình mà thầy cô sẽ áp dụng ngay trong tuần tới?',
+        backup: 'Chiếu sơ đồ 3 Chốt kiểm soát + mở Dashboard mẫu tại ./resources/agent-lab/dashboard-minh-khai-xanh.html.',
+        diff: 'Lớp đại trà: Giảng viên demo live trên màn hình lớn, học viên đóng vai Hiệu trưởng duyệt ở 3 Chốt. Nhóm nòng cốt: tự tải DEMO_TONG_HOP.zip chạy song song.'
+      }
+    ];
+
+    let cur = 0;
+    const nav = document.getElementById('caseNav');
+    const stage = document.getElementById('stage');
+
+    function copy(text, btn) {
+      const prev = btn.textContent;
+      navigator.clipboard?.writeText(text).then(() => { btn.textContent = 'Đã sao chép ✓'; setTimeout(() => btn.textContent = prev, 1500); });
+    }
+
+    function render() {
+      nav.innerHTML = GUIDES.map((g, i) => `<button type="button" class="pill-btn" data-i="${i}" aria-pressed="${i === cur}">${g.code}</button>`).join('');
+      nav.querySelectorAll('.pill-btn').forEach(b => b.onclick = () => { cur = Number(b.dataset.i); render(); });
+
+      const g = GUIDES[cur];
+      stage.innerHTML = `
+        <section class="panel" style="margin-bottom:1rem">
+          <p class="kicker">${g.code} · ${g.session}</p>
+          <h2 style="font-size:1.35rem">${g.title}</h2>
+          <div style="margin-top:.6rem">
+            <strong>Prompt trình chiếu / chạy Demo trực tiếp:</strong>
+            <div class="prompt-box" id="demoPrompt">${g.prompt}</div>
+            <div class="flex" style="justify-content:flex-start;margin-top:.5rem">
+              <button type="button" id="btnCopyP" class="btn primary">Sao chép Prompt Demo</button>
+              <a class="btn" href="./resources/agent-lab/dashboard-minh-khai-xanh.html" target="_blank" rel="noopener">Mở Dashboard mẫu Case 07 ↗</a>
+            </div>
+          </div>
+        </section>
+
+        <div class="grid private-only">
+          <section class="panel private">
+            <p class="kicker">Mục tiêu sư phạm &amp; Kịch bản mở đầu</p>
+            <h2>Cách dẫn nhập tạo bất ngờ</h2>
+            <p><strong>Mục tiêu:</strong> ${g.pedagogy}</p>
+            <p><strong>Câu dẫn mở màn (Hook):</strong> ${g.hook}</p>
+          </section>
+          <section class="panel">
+            <p class="kicker">Trình tự thao tác trên màn hình lớn</p>
+            <h2>Các bước Demo &amp; Điểm nhấn "Ồ lên"</h2>
+            <ul>${g.demoSteps.map(s => `<li>${s}</li>`).join('')}</ul>
+            <p style="margin:.7rem 0 .25rem"><strong>Kết quả cần nhấn mạnh:</strong></p>
+            <ul>${g.wowPoints.map(w => `<li>${w}</li>`).join('')}</ul>
+          </section>
+        </div>
+
+        <div class="grid private-only">
+          <section class="panel">
+            <p class="kicker">Tương tác lớp học &amp; Phân hóa</p>
+            <h2>Câu hỏi thảo luận &amp; Phân hóa trình độ</h2>
+            <p><strong>Câu hỏi cho Hiệu trưởng:</strong> ${g.discussion}</p>
+            <p><strong>Phân hóa người học:</strong> ${g.diff}</p>
+          </section>
+          <section class="panel backup">
+            <p class="kicker">An toàn đứng lớp</p>
+            <h2>Phương án dự phòng (mất mạng / AI lỗi)</h2>
+            <p>${g.backup}</p>
+          </section>
+        </div>
+      `;
+      document.getElementById('btnCopyP').onclick = e => copy(g.prompt, e.target);
+    }
+
+    const btnP = document.getElementById('btnPresent');
+    btnP.onclick = () => {
+      document.body.classList.toggle('present-mode');
+      const on = document.body.classList.contains('present-mode');
+      btnP.textContent = on ? 'Thoát chế độ Trình chiếu' : 'Bật chế độ Trình chiếu Demo';
+    };
+
+    render();
+  </script>
+</body>
+</html>

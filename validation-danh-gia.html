@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Ngày mai: Validation, Đánh giá &amp; Chuẩn hóa Module 2 · Bàn Báo cáo viên</title>
+  <style>
+    :root {
+      --bg: #F5F7FA; --surface: #FFFFFF; --surface-2: #F8FAFC;
+      --navy: #0B192C; --navy-2: #1B365D; --blue: #2563EB;
+      --gold: #C59B27; --teal: #0D9488; --red: #DC2626; --amber: #D97706;
+      --ink: #0F172A; --muted: #475569; --line: #E2E8F0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .bar { height: 4px; background: linear-gradient(90deg, var(--gold), #e5c35c, var(--gold)); }
+    header { background: var(--navy); color: #fff; padding: 1.3rem 1.25rem; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+    .flex { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+    .badge { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .74rem; font-weight: 700; background: rgba(197,155,39,.22); color: #FDE68A; border: 1px solid rgba(197,155,39,.5); }
+    h1 { margin: .35rem 0 .2rem; font-size: clamp(1.25rem, 2.3vw, 1.7rem); }
+    .sub { margin: 0; color: #CBD5E1; font-size: .92rem; }
+    main { padding: 1.35rem 0 3rem; }
+    .tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.2rem; }
+    .tab-btn { padding: .55rem 1rem; border: 1px solid #CBD5E1; border-radius: 9px; background: #fff; color: var(--navy); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+    .tab-btn[aria-pressed="true"] { background: var(--navy-2); color: #fff; border-color: var(--navy-2); }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem; margin-bottom: 1.1rem; }
+    .panel h2 { margin: 0 0 .65rem; font-size: 1.15rem; color: var(--navy); }
+    .panel h3 { margin: .8rem 0 .35rem; font-size: 1rem; color: var(--navy-2); }
+    .kicker { font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--blue); margin: 0 0 .25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .card { border: 1px solid var(--line); border-radius: 10px; padding: 1rem; background: var(--surface-2); }
+    .prompt-box { background: #0B192C; color: #F8FAFC; padding: .9rem; border-radius: 9px; white-space: pre-wrap; font-size: .86rem; line-height: 1.5; margin: .5rem 0; }
+    .btn { display: inline-block; padding: .48rem .9rem; border-radius: 8px; border: 1px solid #CBD5E1; background: #fff; color: var(--navy); font: inherit; font-size: .86rem; font-weight: 600; text-decoration: none; cursor: pointer; }
+    .btn.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .btn.gold { background: var(--gold); color: #0B192C; border-color: var(--gold); }
+    .callout { padding: .85rem 1rem; border-radius: 10px; border: 1px solid var(--line); border-left: 4px solid var(--blue); background: #EFF6FF; margin: .7rem 0; }
+    .callout.warn { border-left-color: var(--amber); background: #FFFBEB; }
+    .callout.danger { border-left-color: var(--red); background: #FEF2F2; }
+    .callout.ok { border-left-color: var(--teal); background: #F0FDFA; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .65rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { background: var(--surface-2); color: var(--navy); font-weight: 700; font-size: .82rem; text-transform: uppercase; }
+    .score-row { display: grid; grid-template-columns: 1fr 160px; gap: .75rem; align-items: center; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+    .score-box { display: flex; align-items: center; gap: .5rem; }
+    input[type="range"] { width: 100px; accent-color: var(--navy-2); }
+    .pill { display: inline-block; padding: .2rem .65rem; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+    .pill.ok { background: #CCFBF1; color: #0F766E; }
+    .pill.warn { background: #FEF3C7; color: #B45309; }
+    .pill.bad { background: #FEE2E2; color: #B91C1C; }
+    body.present-mode .private-only { display: none !important; }
+    body.present-mode .prompt-box { font-size: 1.12rem; padding: 1.2rem; }
+    body.present-mode h1 { font-size: 1.9rem; }
+  </style>
+</head>
+<body>
+  <div class="bar"></div>
+  <header>
+    <div class="wrap flex">
+      <div>
+        <span class="badge">KỊCH BẢN NGÀY MAI · MODULE 2 (MỤC 5, 6, 7) · BÁO CÁO VIÊN</span>
+        <h1>Validation (Kiểm chứng) &amp; Đánh giá Nghiệm thu sản phẩm AI Agent</h1>
+        <p class="sub">Nối tiếp buổi hôm nay (tải dữ liệu → chạy Prompt mẫu): dạy Hiệu trưởng kiểm chứng 4 lớp, chấm điểm Rubric 100đ và khóa chặt đúng chuẩn Module 2.</p>
+      </div>
+      <div class="flex">
+        <button type="button" id="btnPresent" class="btn gold">Bật chế độ Trình chiếu</button>
+        <a class="btn" href="./agent-lab-guide.html">Instructor Guide 8 Case</a>
+        <a class="btn" href="./index.html">← Bàn Báo cáo viên</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs">
+      <button type="button" class="tab-btn" data-t="val" aria-pressed="true">1. Quy trình Validation 4 lớp &amp; 4 Prompt Kiểm toán</button>
+      <button type="button" class="tab-btn" data-t="eval" aria-pressed="false">2. Rubric Đánh giá 100 điểm &amp; Chấm chéo lớp</button>
+      <button type="button" class="tab-btn" data-t="m2" aria-pressed="false">3. Đối chiếu &amp; 05 Lưu ý để ĐÚNG Module 2 (Mục 5–6–7)</button>
+    </div>
+
+    <!-- TAB 1: VALIDATION -->
+    <section id="tab-val">
+      <div class="panel">
+        <p class="kicker">Tư duy cốt lõi của Hiệu trưởng trong kỷ nguyên AI Agent</p>
+        <h2>Hôm nay: "Biết giao việc cho AI làm" → Ngày mai: "Biết kiểm chứng để KHÔNG ký nhầm"</h2>
+        <div class="callout warn private-only">
+          <strong>Câu dẫn mở màn ngày mai (3 phút):</strong> "Hôm qua các thầy cô đã thấy AI Agent làm ra văn bản, bảng phân công và Dashboard chỉ trong vài phút. Nhưng <strong>tốc độ không đồng nghĩa với độ tin cậy</strong>. Một Hiệu trưởng giỏi dùng AI không phải là người gõ câu lệnh giỏi nhất, mà là người <strong>bắt được lỗi của AI trước khi đặt bút ký</strong>."
+        </div>
+        <div class="grid">
+          <div class="card">
+            <p class="kicker">Lớp 1 · Mục 6 (Đúng – Đủ)</p>
+            <h3>Kiểm chứng Nguồn &amp; Chống ảo giác</h3>
+            <p>Mọi con số, tên tổ, thời hạn trong <code>10_OUTPUT/</code> đều phải truy ngược được về đúng tên tệp trong <code>01_..08_</code>. Không có nguồn = gán nhãn nghi vấn.</p>
+          </div>
+          <div class="card">
+            <p class="kicker">Lớp 2 · Mục 6 (Sạch – Sống)</p>
+            <h3>Kiểm chứng Số liệu &amp; Đối soát chéo</h3>
+            <p>Kiểm tra tổng đếm (18/18 nhiệm vụ, 6/6 KPI) và đối soát mâu thuẫn giữa báo cáo định tính (Word) với dữ liệu hệ thống (CSV/Excel, VD: 90% vs 62%).</p>
+          </div>
+          <div class="card">
+            <p class="kicker">Lớp 3 · Mục 7 (Pháp lý &amp; ATTT)</p>
+            <h3>Kiểm chứng Pháp lý &amp; Luật 91/2025/QH15</h3>
+            <p>Không dùng căn cứ hết hiệu lực (NĐ 13/2023 cũ), không nhầm đối tượng (TT 02/2025 vs TT 18/2026), không lọt dữ liệu cá nhân thật và không tự ý ký/gửi.</p>
+          </div>
+          <div class="card">
+            <p class="kicker">Lớp 4 · Mục 5 (Điều hành thực tế)</p>
+            <h3>Kiểm chứng Thẩm quyền &amp; Khả thi THPT</h3>
+            <p>Phân công đúng chức năng BGH/Tổ CM (Ma trận RACI chỉ 1 chữ A), phù hợp định mức thật (01 GV Mỹ thuật, 01 GV Âm nhạc, 06 GV chưa kích hoạt chữ ký số).</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="kicker">Thực hành trên lớp ngày mai (40 phút) · Dán trực tiếp vào sản phẩm 10_OUTPUT/ hôm nay vừa tạo</p>
+        <h2>Bộ 04 Prompt VALIDATION (Kiểm toán chéo / Red-Team)</h2>
+        <div class="grid" id="valPrompts"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVALUATION -->
+    <section id="tab-eval" hidden>
+      <div class="panel">
+        <p class="kicker">Nghiệm thu sản phẩm AI Agent theo chuẩn CBQL THPT</p>
+        <h2>Bảng chấm điểm Rubric 100 điểm (Tương tác trực tiếp trên lớp)</h2>
+        <p style="margin-top:0;color:var(--muted)">Dùng để giảng viên chấm mẫu 01 sản phẩm trên màn hình lớn (10 phút), sau đó cho các nhóm Hiệu trưởng <strong>Chấm chéo sản phẩm của nhau (Peer Review – 20 phút)</strong>.</p>
+        <div id="rubricRows"></div>
+        <div class="flex" style="margin-top:1rem;padding:1rem;background:var(--surface-2);border:1px solid var(--line);border-radius:10px">
+          <div>
+            <div style="font-size:.82rem;color:var(--muted);font-weight:700">TỔNG ĐIỂM NGHIỆM THU</div>
+            <div style="font-size:1.8rem;font-weight:800;color:var(--navy)" id="totalScore">85 / 100</div>
+          </div>
+          <div id="verdictBox"></div>
+          <button type="button" id="btnCopyEval" class="btn primary">Sao chép Phiếu nghiệm thu</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <p class="kicker">Hoạt động chốt hạ tăng tính tương tác (20 phút)</p>
+        <h2>Kịch bản Chấm chéo giữa các trường (Peer Review – 3 bước)</h2>
+        <table>
+          <thead><tr><th>Bước</th><th>Thời lượng</th><th>Nhiệm vụ của học viên (đóng vai Hội đồng thẩm định)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Đổi sản phẩm</strong></td><td>3 phút</td><td>Nhóm A chuyển 01 tệp trong <code>10_OUTPUT/</code> (Kế hoạch / Báo cáo / Dashboard) sang Nhóm B.</td></tr>
+            <tr><td><strong>2. Bắt lỗi bằng 4 lớp Validation</strong></td><td>12 phút</td><td>Nhóm B chấm theo Rubric 100đ, bắt buộc chỉ ra ít nhất <strong>01 điểm tốt</strong> và <strong>02 lỗi/rủi ro cần sửa</strong> trước khi Hiệu trưởng ký.</td></tr>
+            <tr><td><strong>3. Phản hồi &amp; Ra quyết định</strong></td><td>5 phút</td><td>Nhóm B tuyên bố 1 trong 3 phán quyết: <em>Phê duyệt trình ký / Trả sửa nhẹ trong 24h / Không đạt – làm lại</em>. Giảng viên chốt 3 lỗi điển hình toàn lớp.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: MODULE 2 ALIGNMENT -->
+    <section id="tab-m2" hidden>
+      <div class="panel">
+        <p class="kicker">Bám sát khung chương trình bồi dưỡng CBQL · Module 2 (Trừ Mục 4 bôi vàng)</p>
+        <h2>Bản đồ đối chiếu: AI Agent Lab &amp; Validation gắn vào ĐÚNG Mục 5 – Mục 6 – Mục 7</h2>
+        <table>
+          <thead><tr><th>Mục trong Module 2</th><th>Yêu cầu chuẩn của chương trình</th><th>Ánh xạ trực tiếp từ AI Agent Lab (Hôm nay + Ngày mai)</th><th>Sản phẩm minh chứng học viên mang về</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Mục 5</strong></td>
+              <td>Kỹ năng ứng dụng công cụ số trong <strong>lập kế hoạch, quản lý công việc, đánh giá và báo cáo</strong> quản trị trường học.</td>
+              <td>CASE 01, 03, 04 (lập kế hoạch, tinh gọn quy trình, RACI) + CASE 06, 07, 08 (giao ban 1 trang, Dashboard KPI, đánh giá 30 ngày) + <strong>Rubric nghiệm thu 100đ</strong>.</td>
+              <td>Kế hoạch tổ hợp lớp 10, Ma trận RACI, Dashboard HTML offline, Báo cáo giao ban 1 trang.</td>
+            </tr>
+            <tr>
+              <td><strong>Mục 6</strong></td>
+              <td>Quản trị dữ liệu cơ sở giáo dục: quy trình <strong>thu thập, làm sạch, chuẩn hóa</strong> đảm bảo <strong>"Đúng – Đủ – Sạch – Sống"</strong>.</td>
+              <td>CASE 05 (đối chiếu chéo báo cáo Word 90% vs hệ thống CSV 62%) + <strong>Validation Lớp 1 &amp; Lớp 2</strong> (truy xuất nguồn, kiểm đếm 18/18, chuẩn hóa quy tắc đặt tên tệp, bỏ nhập liệu lặp 3 bản).</td>
+              <td>Bảng Kanban đối soát 18 nhiệm vụ, Quy ước đặt tên tệp số, Nhật ký kiểm toán dữ liệu.</td>
+            </tr>
+            <tr>
+              <td><strong>Mục 7</strong></td>
+              <td>Các vấn đề về <strong>đạo đức, đảm bảo an toàn thông tin và bảo mật dữ liệu</strong> trong cơ sở giáo dục.</td>
+              <td>CASE 02 (bắt lỗi thu ảnh CCCD qua Zalo, cập nhật Luật 91/2025/QH15, loại bỏ căn cứ bịa QĐ 999) + <strong>Validation Lớp 3</strong> + Cơ chế <strong>3 Chốt phê duyệt (Human-in-the-Loop)</strong>.</td>
+              <td>Báo cáo rà soát pháp lý, Quy tắc 5 không khi dùng AI Agent, Công cụ Ẩn danh dữ liệu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <p class="kicker">Checklist kiểm soát chất lượng đứng lớp cho Báo cáo viên</p>
+        <h2>05 Lưu ý sống còn để KHÔNG đi lệch chuẩn Module 2</h2>
+        <div class="callout danger">
+          <strong>Lưu ý 1 — Tuyệt đối KHÔNG lấn sang Mục 4 (đã bôi vàng) và KHÔNG dạy lập trình:</strong> Không giảng lý thuyết tổng quan "quản trị nhân sự, tài chính, quản trị sự thay đổi" (Mục 4), và không giải thích code HTML/JS ở Case 07. Luôn kéo về đúng 3 trục: <strong>Công cụ số điều hành (Mục 5) – Dữ liệu sạch (Mục 6) – An toàn &amp; Đạo đức (Mục 7)</strong>.
+        </div>
+        <div class="callout warn">
+          <strong>Lưu ý 2 — Giữ chặt ranh giới pháp lý 2026:</strong> Khi học viên làm Validation Lớp 3, nhấn mạnh 3 điểm cập nhật mới nhất: (a) <strong>Luật 91/2025/QH15</strong> đã có hiệu lực từ 01/01/2026 thay cho NĐ 13/2023; (b) <strong>TT 18/2026/TT-BGDĐT</strong> (nhà giáo/CBQL) khác với TT 02/2025 (học sinh); (c) AI chỉ tham mưu, tuyệt đối không tự khẳng định "hợp pháp 100%".
+        </div>
+        <div class="callout">
+          <strong>Lưu ý 3 — Nhấn mạnh tính "Đúng – Đủ – Sạch – Sống" của Mục 6 qua chính lỗi của AI:</strong> Cho học viên thấy nếu đầu vào "rác" (báo cáo ước lượng 90% qua Zalo, quy trình 3 bản rời rạc) thì AI dù thông minh đến mấy vẫn xuất ra báo cáo sai. Dữ liệu sạch là điều kiện tiên quyết trước khi dùng AI!
+        </div>
+        <div class="callout ok">
+          <strong>Lưu ý 4 — Giữ vững 3 "Ranh giới đỏ" của Mục 7 (Đạo đức &amp; ATTT):</strong> (1) Không đưa CCCD/SĐT/hồ sơ thật của học sinh vào AI (luôn ẩn danh trước), (2) Không cho AI sửa tệp gốc — chỉ ghi vào <code>10_OUTPUT/</code>, (3) Không cho AI tự gửi email, tự ký số hay tự công bố thông tin; mọi văn bản AI tạo ra đều đóng dấu <em>BẢN DỰ THẢO</em>.
+        </div>
+        <div class="callout">
+          <strong>Lưu ý 5 — Chốt bài học theo đúng tư thế của Hiệu trưởng (không phải chuyên viên CNTT):</strong> Kết thúc Module 2, học viên phải mang về được <strong>01 bộ tiêu chuẩn nghiệm thu (Rubric) + 01 quy trình kiểm chứng 4 lớp</strong> để ngày thứ Hai tuần sau có thể giao việc cho Phó Hiệu trưởng / Văn thư dùng AI mà vẫn kiểm soát được chất lượng.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const VAL_PROMPTS = [
+      {
+        tag: 'Validation 01 · Mục 6 (Nguồn & Ảo giác)',
+        title: 'Kiểm toán trích dẫn & Bắt lỗi bịa thông tin',
+        text: 'Đóng vai Kiểm toán viên độc lập của Hiệu trưởng. Hãy kiểm tra toàn bộ các tệp tôi vừa tạo trong 10_OUTPUT/ và đối chiếu ngược lại với thư mục gốc 01_..08_.\nLập bảng 3 cột: (1) Mọi con số, ngày hạn, tên người/tổ xuất hiện trong 10_OUTPUT/ | (2) Tệp gốc chứa thông tin đó (ghi rõ tên tệp) | (3) Trạng thái: KHỚP 100% / LỆCH SỐ LIỆU / KHÔNG TÌM THẤY NGUỒN (nghi AI tự bịa).\nTuyệt đối không sửa tệp gốc.'
+      },
+      {
+        tag: 'Validation 02 · Mục 6 (Dữ liệu sạch – sống)',
+        title: 'Kiểm chứng đối soát chéo Word vs CSV/Excel',
+        text: 'Hãy kiểm tra tính nhất quán dữ liệu giữa các tệp trong 10_OUTPUT/ (ví dụ giữa Báo cáo giao ban, Bảng Kanban và Dashboard HTML):\n1. Tổng số nhiệm vụ có khớp chính xác 18/18 và 6/6 chỉ số KPI không?\n2. Đã phát hiện và nêu rõ độ lệch 90% (báo cáo Word Tổ Sử-Địa) so với 62% (hệ thống CSV) và tình trạng quá hạn 6 ngày của Tổ Lý-CN chưa?\n3. Liệt kê tất cả điểm chưa khớp hoặc còn thiếu minh chứng.'
+      },
+      {
+        tag: 'Validation 03 · Mục 7 (Pháp lý & An toàn AI)',
+        title: 'Rà soát tuân thủ Luật 91/2025/QH15 & Ranh giới đạo đức',
+        text: 'Đóng vai Chuyên viên pháp chế & An toàn thông tin. Rà soát toàn bộ 10_OUTPUT/ theo 4 tiêu chí:\n1. Có sót căn cứ pháp lý cũ (NĐ 13/2023 chưa cập nhật Luật 91/2025/QH15), nhầm đối tượng (TT 02/2025 thay vì TT 18/2026) hoặc căn cứ chưa xác minh (QĐ 999) không?\n2. Có nội dung nào vi phạm bảo vệ dữ liệu cá nhân (như thu ảnh CCCD qua Zalo) không?\n3. Có câu nào khẳng định thay thẩm quyền Hiệu trưởng ("đảm bảo hợp pháp 100%") không?\n4. Toàn bộ văn bản hành chính đã gắn nhãn [BẢN DỰ THẢO – CHỜ PHÊ DUYỆT] chưa?'
+      },
+      {
+        tag: 'Validation 04 · Mục 5 (Điều hành & Khả thi THPT)',
+        title: 'Phản biện tính khả thi triển khai tại trường THPT',
+        text: 'Đóng vai Phó Hiệu trưởng có 15 năm kinh nghiệm thực tế tại trường THPT Hà Nội. Hãy đọc các kế hoạch, quy trình và RACI trong 10_OUTPUT/ rồi chỉ ra 03 điểm "đẹp trên giấy nhưng khó chạy ngoài đời" (ví dụ: quên 06 GV mới chưa có chữ ký số, quên trường chỉ có 01 GV Mỹ thuật/01 GV Âm nhạc, hoặc giao 2 người cùng chịu trách nhiệm A trong 1 bước). Đề xuất cách sửa ngắn gọn, thực tế.'
+      }
+    ];
+
+    const RUBRIC = [
+      { id: 'r1', label: '1. Chính xác dữ liệu & Trích dẫn nguồn (Mục 6 – Đúng & Đủ)', desc: 'Số liệu, hạn chót, tên tổ/nhân sự khớp 100% tệp gốc; không tự bịa số liệu hay văn bản.', score: 17 },
+      { id: 'r2', label: '2. Phát hiện mâu thuẫn & Dữ liệu sạch (Mục 6 – Sạch & Sống)', desc: 'Bắt đúng độ lệch báo cáo Word vs CSV (90% vs 62%), thiếu minh chứng và bước lặp thừa.', score: 18 },
+      { id: 'r3', label: '3. Tuân thủ pháp lý, Đạo đức & ATTT (Mục 7)', desc: 'Cập nhật Luật 91/2025/QH15, không lọt dữ liệu thật, không sửa tệp gốc, ghi rõ bản dự thảo.', score: 17 },
+      { id: 'r4', label: '4. Tính khả thi điều hành THPT & RACI (Mục 5)', desc: 'Rõ người chủ trì duy nhất (1 chữ A), sát định mức GV, tiêu chí nghiệm thu đo đếm được.', score: 16 },
+      { id: 'r5', label: '5. Trình bày trực quan & Sẵn sàng sử dụng (Mục 5)', desc: 'Gọn 1 trang / Dashboard chạy offline không lỗi, Hiệu trưởng dùng ngay cho giao ban.', score: 17 }
+    ];
+
+    // Wire tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-pressed', b === btn));
+        ['val', 'eval', 'm2'].forEach(k => document.getElementById('tab-' + k).hidden = btn.dataset.t !== k);
+      };
+    });
+
+    // Render Validation Prompts
+    const vpWrap = document.getElementById('valPrompts');
+    vpWrap.innerHTML = VAL_PROMPTS.map((p, idx) => `
+      <div class="card">
+        <p class="kicker">${p.tag}</p>
+        <h3 style="margin-top:0">${p.title}</h3>
+        <div class="prompt-box">${p.text}</div>
+        <button type="button" class="btn primary btn-cp" data-i="${idx}">Sao chép Prompt Validation 0${idx + 1}</button>
+      </div>
+    `).join('');
+    vpWrap.querySelectorAll('.btn-cp').forEach(b => {
+      b.onclick = () => {
+        const txt = VAL_PROMPTS[Number(b.dataset.i)].text;
+        const prev = b.textContent;
+        navigator.clipboard?.writeText(txt).then(() => { b.textContent = 'Đã sao chép ✓'; setTimeout(() => b.textContent = prev, 1500); });
+      };
+    });
+
+    // Render Interactive Rubric
+    function renderRubric() {
+      const wrap = document.getElementById('rubricRows');
+      wrap.innerHTML = RUBRIC.map((r, i) => `
+        <div class="score-row">
+          <div><strong>${r.label}</strong><div style="font-size:.84rem;color:var(--muted)">${r.desc}</div></div>
+          <div class="score-box">
+            <input type="range" min="0" max="20" value="${r.score}" data-ri="${i}">
+            <strong style="min-width:46px;text-align:right">${r.score}/20</strong>
+          </div>
+        </div>
+      `).join('');
+      wrap.querySelectorAll('input[type="range"]').forEach(inp => {
+        inp.oninput = () => { RUBRIC[Number(inp.dataset.ri)].score = Number(inp.value); updateScore(); inp.nextElementSibling.textContent = inp.value + '/20'; };
+      });
+      updateScore();
+    }
+
+    function updateScore() {
+      const total = RUBRIC.reduce((s, r) => s + r.score, 0);
+      document.getElementById('totalScore').textContent = `${total} / 100`;
+      const vb = document.getElementById('verdictBox');
+      if (total >= 85) vb.innerHTML = '<span class="pill ok">ĐẠT CHUẨN TRÌNH KÝ / ÁP DỤNG (≥ 85đ)</span>';
+      else if (total >= 70) vb.innerHTML = '<span class="pill warn">CẦN HIỆU CHỈNH NHẸ TRONG 24H (70–84đ)</span>';
+      else vb.innerHTML = '<span class="pill bad">CHƯA ĐẠT – TRẢ LẠI KIỂM CHỨNG &amp; LÀM LẠI (&lt; 70đ)</span>';
+    }
+
+    document.getElementById('btnCopyEval').onclick = e => {
+      const total = RUBRIC.reduce((s, r) => s + r.score, 0);
+      const verdict = total >= 85 ? 'ĐẠT CHUẨN TRÌNH KÝ' : (total >= 70 ? 'CẦN HIỆU CHỈNH NHẸ' : 'CHƯA ĐẠT – LÀM LẠI');
+      const lines = [
+        'PHIẾU NGHIỆM THU SẢN PHẨM AI AGENT (MODULE 2 – THPT)',
+        ...RUBRIC.map(r => `- ${r.label}: ${r.score}/20`),
+        `=> TỔNG ĐIỂM: ${total}/100 | KẾT LUẬN: ${verdict}`
+      ];
+      const prev = e.target.textContent;
+      navigator.clipboard?.writeText(lines.join('\n')).then(() => { e.target.textContent = 'Đã sao chép ✓'; setTimeout(() => e.target.textContent = prev, 1500); });
+    };
+
+    const btnP = document.getElementById('btnPresent');
+    btnP.onclick = () => {
+      document.body.classList.toggle('present-mode');
+      btnP.textContent = document.body.classList.contains('present-mode') ? 'Thoát chế độ Trình chiếu' : 'Bật chế độ Trình chiếu';
+    };
+
+    renderRubric();
+  </script>
+</body>
+</html>
